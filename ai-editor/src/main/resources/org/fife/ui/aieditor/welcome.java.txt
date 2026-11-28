@@ -1,0 +1,52 @@
+package demo;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+
+/**
+ * 示例代码：用于演示 AI 代码审查与行内补全。
+ * 文件中故意保留了若干典型问题，AI 审查会在对应行给出提示。
+ */
+public class Demo {
+
+	private int counter;
+
+	public static void main(String[] args) {
+		Demo demo = new Demo();
+		demo.run("config.properties");
+	}
+
+	public void run(String path) {
+		try {
+			readConfig(path);
+		} catch (IOException ex) {
+		}
+
+		for (int i = 0; i < 10; i++) {
+			counter += i;
+			System.out.println("counter = " + counter);
+		}
+
+		// TODO: 支持从命令行指定配置文件
+		System.out.println("done, counter=" + counter);
+	}
+
+	private String readConfig(String path) throws IOException {
+		try (FileInputStream in = new FileInputStream(path)) {
+			byte[] buffer = new byte[in.available()];
+			int read = in.read(buffer);
+			if (read < 0) {
+				return "";
+			}
+			return new String(buffer, 0, read, java.nio.charset.StandardCharsets.UTF_8);
+		}
+	}
+
+	public int getCounter() {
+		return counter;
+	}
+
+	public void setCounter(int counter) {
+		this.counter = counter;
+	}
+}
