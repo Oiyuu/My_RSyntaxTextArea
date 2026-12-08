@@ -20,3 +20,8 @@ dependencies {
 application {
     mainClass.set('org.fife.ui.aieditor.App')
 }
+
+// 以仓库根目录作为工作目录：文件树默认展示整个项目，而不是 ai-editor 子模块。
+tasks.named('run') {
+    workingDir = rootProject.projectDir
+}

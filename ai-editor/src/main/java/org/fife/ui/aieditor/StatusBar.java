@@ -35,6 +35,7 @@ public class StatusBar extends JPanel implements CaretListener {
 	private final JLabel caretPositionLabel;
 	private final JLabel syntaxStyleLabel;
 	private final JLabel messageLabel;
+	private RSyntaxTextArea attachedArea;
 
 	/**
 	 * 创建状态栏。必须在 EDT 上调用。
@@ -78,10 +79,17 @@ public class StatusBar extends JPanel implements CaretListener {
 	/**
 	 * 监听指定编辑区的光标变化，实时更新行列号与语法风格。
 	 *
+	 * 切换标签时会重复调用本方法，因此需要先摘掉上一个编辑区的监听，
+	 * 否则同一个状态栏会同时被多个编辑区驱动，行列号会来回跳。
+	 *
 	 * @param textArea 要监听的文本区域
 	 */
 	public void attachTo(RSyntaxTextArea textArea) {
-		textArea.addCaretListener(this);
+		if (attachedArea != null) {
+			attachedArea.removeCaretListener(this);
+		}
+		attachedArea = textArea;
+		attachedArea.addCaretListener(this);
 		syntaxStyleLabel.setText(shortStyleName(textArea.getSyntaxEditingStyle()));
 		updatePosition(textArea);
 	}
