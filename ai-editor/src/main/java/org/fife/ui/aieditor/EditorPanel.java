@@ -77,6 +77,7 @@ public class EditorPanel extends JPanel {
 		scrollPane.setLineNumbersEnabled(preferences.isLineNumbers());
 		ghostController.setEnabled(preferences.isGhostTextEnabled());
 		setLineWrapEnabled(preferences.isLineWrap());
+		applyTheme(preferences.getThemeName());
 	}
 
 	/**
